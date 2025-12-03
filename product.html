@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Produit | The Chef's Backup</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 0; color: #333; background: #f9f9f9; }
+        
+        /* HEADER SIMPLE */
+        nav { background: white; padding: 15px 40px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .back-btn { text-decoration: none; color: #333; font-weight: bold; }
+
+        /* LAYOUT PRINCIPAL */
+        .container { max-width: 1200px; margin: 40px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 0 20px; }
+        
+        /* COLONNE GAUCHE : IMAGE */
+        .product-visual { background: white; padding: 40px; text-align: center; border-radius: 8px; height: fit-content; }
+        .placeholder-img { width: 100%; height: 400px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #888; font-weight: bold; border-radius: 4px; }
+        .badge { display: inline-block; padding: 5px 10px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; margin-top: 10px; }
+        .badge-sec { background: #eee; color: #555; }
+        .badge-surg { background: #e3f2fd; color: #0277bd; }
+
+        /* COLONNE DROITE : INFOS */
+        h1 { margin: 0 0 10px 0; font-size: 2.5rem; color: #111; }
+        .subtitle { color: #888; font-size: 1.2rem; margin-bottom: 20px; display: block; }
+        .story-block { border-left: 4px solid #c0392b; padding-left: 20px; font-style: italic; color: #555; margin-bottom: 30px; }
+        
+        .price-box { background: white; padding: 20px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 30px; }
+        .price-big { font-size: 2rem; font-weight: bold; color: #c0392b; }
+        .unit { font-size: 1rem; color: #666; font-weight: normal; }
+        
+        .cta-btn { background: #111; color: white; border: none; padding: 15px 30px; font-size: 1.1rem; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 15px; }
+
+        /* TABS (Nutrition / Avis) */
+        .specs-section { margin-top: 40px; background: white; padding: 30px; border-radius: 8px; }
+        h3 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        td { padding: 10px; border-bottom: 1px solid #eee; }
+        td:first-child { font-weight: bold; color: #666; }
+
+        .chef-review { background: #f4f4f4; padding: 15px; border-radius: 4px; margin-top: 15px; }
+        .stars { color: #f1c40f; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="back-btn">← Retour au Catalogue</a>
+    </nav>
+
+    <div class="container">
+        <div class="product-visual">
+            <div id="p-img" class="placeholder-img">IMG</div>
+            <span id="p-type" class="badge">TYPE</span>
+        </div>
+
+        <div>
+            <span id="p-region" style="text-transform: uppercase; color: #888; font-weight: bold; font-size: 0.9rem;">REGION</span>
+            <h1 id="p-name">Nom du Produit</h1>
+            <span id="p-detail" class="subtitle">Détail technique</span>
+
+            <div class="story-block" id="p-story">
+                Storytelling...
+            </div>
+
+            <div id="chef-tip-box" style="display:none; background:#e1f5fe; padding:15px; border-radius:4px; margin-bottom:20px; color:#0277bd;">
+                <strong>❄️ Conseil de préparation :</strong><br>
+                <span id="p-defrost"></span>
+            </div>
+
+            <div class="price-box">
+                <div class="price-big">Prix Pro <span class="unit">sur devis</span></div>
+                <div style="margin-top: 10px; color: green; font-weight: bold;">
+                    💰 Rentabilité estimée : <span id="p-margin">x4</span>
+                </div>
+                <div style="color: #666; font-size: 0.9rem;">Coût portion : <span id="p-cost">0.50€</span></div>
+                <button class="cta-btn" onclick="alert('Ajouté au panier !')">Ajouter à la commande</button>
+            </div>
+
+            <div class="specs-section">
+                <h3>Fiche Technique & Nutrition</h3>
+                <table>
+                    <tr><td>Conditionnement</td><td id="t-packaging">Carton</td></tr>
+                    <tr><td>Conservation</td><td id="t-storage">Sec / Ambiant</td></tr>
+                    <tr><td>Calories (100g)</td><td id="t-cal">-- kcal</td></tr>
+                    <tr><td>Origine</td><td id="t-origin">Pays</td></tr>
+                    <tr><td>Allergènes</td><td id="t-allergens">Aucun</td></tr>
+                </table>
+            </div>
+
+            <div class="specs-section" style="margin-top: 20px;">
+                <h3>L'avis des Chefs</h3>
+                <div class="chef-review">
+                    <div class="stars">★★★★★</div>
+                    <p id="p-review">"Incroyable qualité..."</p>
+                    <small style="color:#666; font-weight:bold;">— Chef Marco, Brasserie 'Le 12'</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. LA MÊME BASE DE DONNÉES (Copie ici ta liste de produits complète)
+        // Pour que ça marche, il faut que cette liste soit IDENTIQUE à celle de index.html
+        // J'ai ajouté des champs factices "nutrition" et "review" pour l'exemple.
+        
+        const products = [
+            // ITALIE
+            {
+                name: "Tomates San Marzano DOP",
+                region: "italie",
+                type: "SEC",
+                story: "L'Or Rouge de Naples. Cultivées sur les flancs du Vésuve, récoltées à la main à pleine maturité. Une chair dense, peu de graines et ce goût doux-amer inimitable.",
+                detail: "Conserve 2.5kg • Origine Agro Sarnese",
+                price: "PRO"
+            },
+            {
+                name: "Huile d'Olive Toscane IGP",
+                region: "italie",
+                type: "SEC",
+                story: "Un assemblage de variétés Frantoio et Leccino. Une ardence poivrée en fin de bouche qui signe les grandes huiles. Pressée à froid moins de 12h après récolte.",
+                detail: "Bidon 5L • Acidité < 0.3%",
+                price: "PRO"
+            },
+            {
+                name: "Pâtes Bronze-Cut Artisanales",
+                region: "italie",
+                type: "SEC",
+                story: "Tréfilées au bronze pour une texture rugueuse qui 'accroche' la sauce. Séchage lent (48h) à basse température pour préserver le goût du blé.",
+                detail: "Sac 5kg • Gragnano IGP",
+                price: "PRO"
+            },
+            {
+                name: "Burrata des Pouilles (IQF)",
+                region: "italie",
+                type: "SURGELÉ",
+                story: "La technologie au service de la tradition. Surgelée à l'azote liquide (-60°C) dès la production. Une fois décongelée, elle garde son cœur crémeux intact. Zéro perte.",
+                detail: "Carton 12x125g • Individuel",
+                price: "PRO"
+            },
+            {
+                name: "Vinaigre Balsamique Modène",
+                region: "italie",
+                type: "SEC",
+                story: "Densité 1.33. Pas de caramel ajouté. Juste du moût de raisin cuit et du temps. Un sirop épais et complexe pour la finition.",
+                detail: "Bouteille 500ml • Vieilli fût chêne",
+                price: "PRO"
+            },
+            {
+                name: "Base Pinsa Romana",
+                region: "italie",
+                type: "SURGELÉ",
+                story: "L'ancêtre de la pizza. Un mélange de blé, soja et riz, fermenté 72h. Une pâte légère, alvéolée et croustillante, déjà pré-cuite.",
+                detail: "Carton 20 pièces • Format Ovale",
+                price: "PRO"
+            },
+
+            // JAPON
+            {
+                name: "Riz Koshihikari Premium",
+                region: "japon",
+                type: "SEC",
+                story: "Le roi des riz à sushi. Grains courts, polis avec précision. Offre cette texture collante mais ferme indispensable pour les nigiris.",
+                detail: "Sac 20kg • Récolte Niigata",
+                price: "PRO"
+            },
+            {
+                name: "Sauce Soja Vieillie 2 Ans",
+                region: "japon",
+                type: "SEC",
+                story: "Fermentée en fûts de cèdre centenaires. Une profondeur umami impossible à trouver dans les sauces industrielles. Couleur rubis foncé.",
+                detail: "Bidon 1.8L • Double fermentation",
+                price: "PRO"
+            },
+            {
+                name: "Kizami Wasabi (Tige)",
+                region: "japon",
+                type: "SURGELÉ",
+                story: "Du vrai wasabi (Wasabia Japonica), pas du raifort teint. Haché grossièrement et surgelé pour garder le piquant frais et croquant.",
+                detail: "Poche 250g • Shizuoka",
+                price: "PRO"
+            },
+            {
+                name: "Miso Rouge Traditionnel",
+                region: "japon",
+                type: "SEC",
+                story: "Pâte fermentée longue durée. Un goût puissant et salé, idéal pour les marinades de viandes ou les bases de soupes ramen.",
+                detail: "Seau 1kg • Non pasteurisé",
+                price: "PRO"
+            },
+            {
+                name: "Gyozas Façonnés Main",
+                region: "japon",
+                type: "SURGELÉ",
+                story: "Pâte ultra-fine. Farce juteuse porc et légumes. Pliage manuel avant surgélation choc. Prêts à cuire vapeur ou grillés.",
+                detail: "Sac 50 pièces • Qualité Traiteur",
+                price: "PRO"
+            },
+
+            // ESPAGNE
+            {
+                name: "Jambon Ibérico (Tranché)",
+                region: "espagne",
+                type: "SEC",
+                story: "Porc Pata Negra nourri aux glands (Bellota). Tranché fin et mis sous vide avec intercalaires. Se conserve à température ambiante avant ouverture.",
+                detail: "Plaque 100g • Affinage 36 mois",
+                price: "PRO"
+            },
+            {
+                name: "Pimentón de la Vera DOP",
+                region: "espagne",
+                type: "SEC",
+                story: "Paprika fumé au bois de chêne vert pendant 15 jours. L'ingrédient secret pour donner un goût de barbecue à vos sauces sans allumer le feu.",
+                detail: "Boîte métal 750g • AOP",
+                price: "PRO"
+            },
+            {
+                name: "Safran de La Mancha",
+                region: "espagne",
+                type: "SEC",
+                story: "L'or rouge espagnol. Pistils entiers uniquement. Un pouvoir colorant et aromatique 10x supérieur au safran standard.",
+                detail: "Boîte 10g • Verrouillée",
+                price: "PRO"
+            },
+            {
+                name: "Poulpe Cuit (Tentacules)",
+                region: "espagne",
+                type: "SURGELÉ",
+                story: "Le cauchemar des chefs (la cuisson du poulpe) est résolu. Déjà tendre, cuit à la perfection. Il ne reste qu'à le snacker pour le croustillant.",
+                detail: "Poche 1kg • Galice",
+                price: "PRO"
+            },
+
+            // FRANCE
+            {
+                name: "Beurre de Tourage AOP",
+                region: "france",
+                type: "SURGELÉ",
+                story: "Beurre plat spécial feuilletage. Surgelé pour une plasticité parfaite. Le goût de noisette d'Isigny ou Charentes-Poitou.",
+                detail: "Plaques 1kg • 84% M.G.",
+                price: "PRO"
+            },
+            {
+                name: "Fonds de Sauce & Jus",
+                region: "france",
+                type: "SEC",
+                story: "Réductions pures de veau ou volaille, texture pâteuse. Sans glutamate, sans sel ajouté. La base de la cuisine française classique.",
+                detail: "Pot 1kg • Haute concentration",
+                price: "PRO"
+            },
+            {
+                name: "Moutarde à la Meule",
+                region: "france",
+                type: "SEC",
+                story: "Graines françaises broyées à la pierre, sans conservateurs sulfites. Un piquant qui monte au nez mais reste élégant.",
+                detail: "Seau 5kg • Bourgogne",
+                price: "PRO"
+            },
+
+            // MONDE (Moyen-Orient / Grèce)
+            {
+                name: "Tahini Artisanal",
+                region: "monde",
+                type: "SEC",
+                story: "100% graines de sésame d'Éthiopie (Humera), grillées lentement. Texture soyeuse, pas de déphasage d'huile. Indispensable pour la cuisine levantine.",
+                detail: "Seau 3kg • Liban",
+                price: "PRO"
+            },
+            {
+                name: "Dattes Medjool Premium",
+                region: "monde",
+                type: "SEC",
+                story: "La 'Reine des Dattes'. Taille Jumbo, chair fondante comme du caramel. Parfaites pour les desserts healthy ou fourrées au fromage.",
+                detail: "Boîte 1kg • Israël/Jordanie",
+                price: "PRO"
+            },
+            {
+                name: "Feta AOP en Cubes (IQF)",
+                region: "monde",
+                type: "SURGELÉ",
+                story: "Authentique feta grecque brebis/chèvre. Déjà coupée en dés et surgelée IQF. Idéal pour saupoudrer les salades sans perte ni saumure.",
+                detail: "Sac 1kg • Grèce",
+                price: "PRO"
+            },
+            {
+                name: "Za'atar Mélange Royal",
+                region: "monde",
+                type: "SEC",
+                story: "Thym sauvage, sumac acide et sésame grillé. Le vrai goût des rues de Jérusalem ou Beyrouth pour finir un plat.",
+                detail: "Sac 500g • Mélange Traditionnel",
+                price: "PRO"
+            }
+        ];
+
+        // 2. LOGIQUE POUR RÉCUPÉRER L'ID DANS L'URL
+        window.onload = function() {
+            // Lire le ?id=X dans l'url
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            if(id !== null && products[id]) {
+                const p = products[id];
+
+                // Remplir la page avec les données
+                document.title = p.name + " | The Chef's Backup";
+                document.getElementById('p-name').textContent = p.name;
+                document.getElementById('p-region').textContent = p.region;
+                document.getElementById('p-detail').textContent = p.detail;
+                document.getElementById('p-story').textContent = p.story;
+                document.getElementById('p-margin').textContent = p.margin || "x3";
+                document.getElementById('p-cost').textContent = p.cost || "--";
+                
+                // Visuel
+                const typeBadge = document.getElementById('p-type');
+                typeBadge.textContent = p.type;
+                typeBadge.className = p.type === 'SEC' ? 'badge badge-sec' : 'badge badge-surg';
+                
+                const imgBox = document.getElementById('p-img');
+                imgBox.textContent = p.name.substring(0, 2).toUpperCase(); // Juste les initiales
+                if(p.type === 'SURGELÉ') imgBox.style.backgroundColor = '#e1f5fe';
+                if(p.region === 'Italie') imgBox.style.backgroundColor = '#ffebee';
+
+                // Gestion du bloc décongélation
+                if(p.defrost) {
+                    document.getElementById('chef-tip-box').style.display = 'block';
+                    document.getElementById('p-defrost').textContent = p.defrost;
+                }
+
+                // Table nutrition (on met des valeurs par défaut si non définies)
+                const nut = p.nutrition || { cal: "--", allergens: "--", storage: "--" };
+                document.getElementById('t-cal').textContent = nut.cal;
+                document.getElementById('t-allergens').textContent = nut.allergens;
+                document.getElementById('t-storage').textContent = nut.storage;
+                document.getElementById('t-packaging').textContent = p.detail.split('•')[0];
+                document.getElementById('t-origin').textContent = p.region;
+
+                // Avis
+                if(p.review) document.getElementById('p-review').textContent = `"${p.review}"`;
+
+            } else {
+                document.body.innerHTML = "<h1>Produit introuvable</h1><a href='index.html'>Retour</a>";
+            }
+        };
+    </script>
+</body>
+</html>

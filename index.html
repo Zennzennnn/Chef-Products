@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE CHEF'S BACKUP | Catalogue Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #111;
+            --secondary: #8c7b75; /* Taupe/Doré matte */
+            --accent: #b91c1c; /* Rouge profond */
+            --bg: #f9f9f9;
+            --card-bg: #fff;
+            --text: #333;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .brand span { color: var(--secondary); }
+
+        .cart-btn {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* HERO */
+        .hero {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h1 { margin: 0 0 10px 0; font-size: 3rem; }
+        .hero p { opacity: 0.8; max-width: 600px; margin: 0 auto; font-size: 1.2rem; }
+
+        /* FILTERS */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* CARD DESIGN */
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            height: 60px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .region-tag {
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: var(--secondary);
+            letter-spacing: 1px;
+        }
+
+        .temp-badge {
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .badge-sec { background: #eee; color: #555; }
+        .badge-surg { background: #e3f2fd; color: #0277bd; }
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+            color: var(--primary);
+        }
+
+        .story {
+            font-style: italic;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            border-left: 3px solid var(--secondary);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tech-details {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: auto;
+        }
+
+        .card-footer {
+            padding: 15px 25px;
+            background: #fcfcfc;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .add-btn {
+            background: white;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">The Chef's <span>Backup</span></div>
+        <a href="#" class="cart-btn">Espace Pro (Connexion)</a>
+    </header>
+
+    <div class="hero">
+        <h1>Sourcing d'Exception.</h1>
+        <p>Une sélection drastique des meilleurs produits mondiaux.<br>Format Sec & Surgelé pour une gestion zéro perte.</p>
+    </div>
+
+    <div class="filters">
+        <div class="filter-btn active" onclick="renderProducts('all')">Tous les produits</div>
+        <div class="filter-btn" onclick="renderProducts('italie')">🇮🇹 Italie</div>
+        <div class="filter-btn" onclick="renderProducts('japon')">🇯🇵 Japon</div>
+        <div class="filter-btn" onclick="renderProducts('espagne')">🇪🇸 Espagne</div>
+        <div class="filter-btn" onclick="renderProducts('france')">🇫🇷 France</div>
+        <div class="filter-btn" onclick="renderProducts('monde')">🌍 Autres</div>
+    </div>
+
+    <div id="grid" class="product-grid">
+        </div>
+
+    <script>
+        // BASE DE DONNÉES PRODUITS (L'intégralité de tes produits + mes suggestions)
+        const products = [
+            // ITALIE
+            {
+                name: "Tomates San Marzano DOP",
+                region: "italie",
+                type: "SEC",
+                story: "L'Or Rouge de Naples. Cultivées sur les flancs du Vésuve, récoltées à la main à pleine maturité. Une chair dense, peu de graines et ce goût doux-amer inimitable.",
+                detail: "Conserve 2.5kg • Origine Agro Sarnese",
+                price: "PRO"
+            },
+            {
+                name: "Huile d'Olive Toscane IGP",
+                region: "italie",
+                type: "SEC",
+                story: "Un assemblage de variétés Frantoio et Leccino. Une ardence poivrée en fin de bouche qui signe les grandes huiles. Pressée à froid moins de 12h après récolte.",
+                detail: "Bidon 5L • Acidité < 0.3%",
+                price: "PRO"
+            },
+            {
+                name: "Pâtes Bronze-Cut Artisanales",
+                region: "italie",
+                type: "SEC",
+                story: "Tréfilées au bronze pour une texture rugueuse qui 'accroche' la sauce. Séchage lent (48h) à basse température pour préserver le goût du blé.",
+                detail: "Sac 5kg • Gragnano IGP",
+                price: "PRO"
+            },
+            {
+                name: "Burrata des Pouilles (IQF)",
+                region: "italie",
+                type: "SURGELÉ",
+                story: "La technologie au service de la tradition. Surgelée à l'azote liquide (-60°C) dès la production. Une fois décongelée, elle garde son cœur crémeux intact. Zéro perte.",
+                detail: "Carton 12x125g • Individuel",
+                price: "PRO"
+            },
+            {
+                name: "Vinaigre Balsamique Modène",
+                region: "italie",
+                type: "SEC",
+                story: "Densité 1.33. Pas de caramel ajouté. Juste du moût de raisin cuit et du temps. Un sirop épais et complexe pour la finition.",
+                detail: "Bouteille 500ml • Vieilli fût chêne",
+                price: "PRO"
+            },
+            {
+                name: "Base Pinsa Romana",
+                region: "italie",
+                type: "SURGELÉ",
+                story: "L'ancêtre de la pizza. Un mélange de blé, soja et riz, fermenté 72h. Une pâte légère, alvéolée et croustillante, déjà pré-cuite.",
+                detail: "Carton 20 pièces • Format Ovale",
+                price: "PRO"
+            },
+
+            // JAPON
+            {
+                name: "Riz Koshihikari Premium",
+                region: "japon",
+                type: "SEC",
+                story: "Le roi des riz à sushi. Grains courts, polis avec précision. Offre cette texture collante mais ferme indispensable pour les nigiris.",
+                detail: "Sac 20kg • Récolte Niigata",
+                price: "PRO"
+            },
+            {
+                name: "Sauce Soja Vieillie 2 Ans",
+                region: "japon",
+                type: "SEC",
+                story: "Fermentée en fûts de cèdre centenaires. Une profondeur umami impossible à trouver dans les sauces industrielles. Couleur rubis foncé.",
+                detail: "Bidon 1.8L • Double fermentation",
+                price: "PRO"
+            },
+            {
+                name: "Kizami Wasabi (Tige)",
+                region: "japon",
+                type: "SURGELÉ",
+                story: "Du vrai wasabi (Wasabia Japonica), pas du raifort teint. Haché grossièrement et surgelé pour garder le piquant frais et croquant.",
+                detail: "Poche 250g • Shizuoka",
+                price: "PRO"
+            },
+            {
+                name: "Miso Rouge Traditionnel",
+                region: "japon",
+                type: "SEC",
+                story: "Pâte fermentée longue durée. Un goût puissant et salé, idéal pour les marinades de viandes ou les bases de soupes ramen.",
+                detail: "Seau 1kg • Non pasteurisé",
+                price: "PRO"
+            },
+            {
+                name: "Gyozas Façonnés Main",
+                region: "japon",
+                type: "SURGELÉ",
+                story: "Pâte ultra-fine. Farce juteuse porc et légumes. Pliage manuel avant surgélation choc. Prêts à cuire vapeur ou grillés.",
+                detail: "Sac 50 pièces • Qualité Traiteur",
+                price: "PRO"
+            },
+
+            // ESPAGNE
+            {
+                name: "Jambon Ibérico (Tranché)",
+                region: "espagne",
+                type: "SEC",
+                story: "Porc Pata Negra nourri aux glands (Bellota). Tranché fin et mis sous vide avec intercalaires. Se conserve à température ambiante avant ouverture.",
+                detail: "Plaque 100g • Affinage 36 mois",
+                price: "PRO"
+            },
+            {
+                name: "Pimentón de la Vera DOP",
+                region: "espagne",
+                type: "SEC",
+                story: "Paprika fumé au bois de chêne vert pendant 15 jours. L'ingrédient secret pour donner un goût de barbecue à vos sauces sans allumer le feu.",
+                detail: "Boîte métal 750g • AOP",
+                price: "PRO"
+            },
+            {
+                name: "Safran de La Mancha",
+                region: "espagne",
+                type: "SEC",
+                story: "L'or rouge espagnol. Pistils entiers uniquement. Un pouvoir colorant et aromatique 10x supérieur au safran standard.",
+                detail: "Boîte 10g • Verrouillée",
+                price: "PRO"
+            },
+            {
+                name: "Poulpe Cuit (Tentacules)",
+                region: "espagne",
+                type: "SURGELÉ",
+                story: "Le cauchemar des chefs (la cuisson du poulpe) est résolu. Déjà tendre, cuit à la perfection. Il ne reste qu'à le snacker pour le croustillant.",
+                detail: "Poche 1kg • Galice",
+                price: "PRO"
+            },
+
+            // FRANCE
+            {
+                name: "Beurre de Tourage AOP",
+                region: "france",
+                type: "SURGELÉ",
+                story: "Beurre plat spécial feuilletage. Surgelé pour une plasticité parfaite. Le goût de noisette d'Isigny ou Charentes-Poitou.",
+                detail: "Plaques 1kg • 84% M.G.",
+                price: "PRO"
+            },
+            {
+                name: "Fonds de Sauce & Jus",
+                region: "france",
+                type: "SEC",
+                story: "Réductions pures de veau ou volaille, texture pâteuse. Sans glutamate, sans sel ajouté. La base de la cuisine française classique.",
+                detail: "Pot 1kg • Haute concentration",
+                price: "PRO"
+            },
+            {
+                name: "Moutarde à la Meule",
+                region: "france",
+                type: "SEC",
+                story: "Graines françaises broyées à la pierre, sans conservateurs sulfites. Un piquant qui monte au nez mais reste élégant.",
+                detail: "Seau 5kg • Bourgogne",
+                price: "PRO"
+            },
+
+            // MONDE (Moyen-Orient / Grèce)
+            {
+                name: "Tahini Artisanal",
+                region: "monde",
+                type: "SEC",
+                story: "100% graines de sésame d'Éthiopie (Humera), grillées lentement. Texture soyeuse, pas de déphasage d'huile. Indispensable pour la cuisine levantine.",
+                detail: "Seau 3kg • Liban",
+                price: "PRO"
+            },
+            {
+                name: "Dattes Medjool Premium",
+                region: "monde",
+                type: "SEC",
+                story: "La 'Reine des Dattes'. Taille Jumbo, chair fondante comme du caramel. Parfaites pour les desserts healthy ou fourrées au fromage.",
+                detail: "Boîte 1kg • Israël/Jordanie",
+                price: "PRO"
+            },
+            {
+                name: "Feta AOP en Cubes (IQF)",
+                region: "monde",
+                type: "SURGELÉ",
+                story: "Authentique feta grecque brebis/chèvre. Déjà coupée en dés et surgelée IQF. Idéal pour saupoudrer les salades sans perte ni saumure.",
+                detail: "Sac 1kg • Grèce",
+                price: "PRO"
+            },
+            {
+                name: "Za'atar Mélange Royal",
+                region: "monde",
+                type: "SEC",
+                story: "Thym sauvage, sumac acide et sésame grillé. Le vrai goût des rues de Jérusalem ou Beyrouth pour finir un plat.",
+                detail: "Sac 500g • Mélange Traditionnel",
+                price: "PRO"
+            }
+        ];
+
+        // FONCTION D'AFFICHAGE
+        function renderProducts(filter) {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = ''; // Vider la grille
+
+            // Mettre à jour les boutons actifs
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            // Astuce simple pour surligner le bon bouton (basé sur le texte onclick)
+            // Dans un vrai site on ferait mieux, mais ici ça suffit.
+            event.target.classList.add('active'); 
+
+            // Filtrer les produits
+            const filtered = products.filter(p => filter === 'all' || p.region === filter || (filter === 'monde' && (p.region !== 'italie' && p.region !== 'japon' && p.region !== 'espagne' && p.region !== 'france')));
+
+            // Créer le HTML — on récupère l'index réel pour la page détail
+            filtered.forEach((product, index) => {
+                const badgeClass = product.type === 'SEC' ? 'badge-sec' : 'badge-surg';
+                // Trouver l'index réel dans la liste complète
+                const realIndex = products.indexOf(product);
+
+                const html = `
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="region-tag">${product.region.toUpperCase()}</span>
+                            <span class="temp-badge ${badgeClass}">${product.type}</span>
+                        </div>
+                        <div class="card-body">
+                            <a href="product.html?id=${realIndex}" style="text-decoration:none;color:inherit;">
+                                <h3 class="product-name">
+                                    ${product.name}
+                                    ${product.marketing ? '<span class="marketing-badge">📸 Kit Media</span>' : ''}
+                                </h3>
+                            </a>
+                            <div class="story">
+                                "${product.story}"
+                            </div>
+                            <div class="tech-details">${product.detail}</div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">Prix sur devis</span>
+                            <a href="product.html?id=${realIndex}" class="add-btn" style="text-decoration:none; text-align:center; display:inline-block;">VOIR DÉTAIL</a>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += html;
+            });
+        }
+
+        // Initialisation
+        window.onload = function() {
+            // Simuler un click sur "Tous" pour charger au démarrage
+            const allBtn = document.querySelector('.filter-btn');
+            allBtn.click();
+        };
+
+    </script>
+</body>
+</html>
